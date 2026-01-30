@@ -1,6 +1,6 @@
 # Link Sweep
 
-<img src="icon.svg" width="88" alt="Link Sweep">
+<img src="src/assets/icon.svg" width="88" alt="Link Sweep">
 
 Проверка внутренних ссылок локального экспорта. Локальный инструмент 0.1.0, JavaScript / Node.js.
 

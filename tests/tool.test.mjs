@@ -1,4 +1,4 @@
-import test from'node:test';import assert from'node:assert/strict';import{tool}from'../tool.mjs';
+import test from'node:test';import assert from'node:assert/strict';import{tool}from'../src/js/tool.mjs';
 const file=(name,text,path='')=>({name,webkitRelativePath:path,text:async()=>text});
 test('local file and anchor errors, no external fetch',async()=>{const r=await tool.run({files:[file('index.html','<a href="about.html#ok">yes</a><a href="about.html#bad">bad</a><img src="missing.png"><a href="https://example.org">ext</a>'),file('about.html','<h1 id="ok">Hi</h1>')]});assert.deepEqual(r.table.rows,[['index.html','about.html#bad','Якорь отсутствует: bad'],['index.html','missing.png','Файл отсутствует: missing.png']]);assert.match(r.summary,/внешних пропущено: 1/);});
 test('relative directory resolution and root stripping',async()=>{const r=await tool.run({files:[file('index.html','<a href="sub/">go</a>','site/index.html'),file('index.html','<a href="../#top">back</a>','site/sub/index.html')]});assert.equal(r.table.rows.length,1);assert.match(r.table.rows[0][2],/Якорь отсутствует: top/);});

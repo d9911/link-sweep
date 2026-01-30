@@ -1,6 +1,6 @@
 # Link Sweep
 
-<img src="icon.svg" width="88" alt="Link Sweep">
+<img src="src/assets/icon.svg" width="88" alt="Link Sweep">
 
 Selecciona juntos HTML y recursos; elegir una carpeta conserva rutas. Comprueba href/src, archivos e ID. Sin solicitudes externas ni análisis de JS/CSS o enlaces dinámicos.
 
