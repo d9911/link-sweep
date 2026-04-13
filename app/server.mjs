@@ -2,6 +2,7 @@ import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {offerToOpen, openBrowser} from './src/open-browser.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const meta=JSON.parse(await readFile(path.join(root,'app.json'),'utf8'));
 const files=new Map(Object.entries({'/':'index.html','/index.html':'index.html','/src/js/app.mjs':'src/js/app.mjs','/src/js/tool.mjs':'src/js/tool.mjs','/src/js/lib.mjs':'src/js/lib.mjs','/src/css/style.css':'src/css/style.css','/src/js/boot.js':'src/js/boot.js','/app.json':'app.json','/src/assets/icon.svg':'src/assets/icon.svg'}));
@@ -18,6 +19,6 @@ export function createServer(){return http.createServer(async(req,res)=>{
  });}
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const port=Number(process.env.PORT??meta.port);if(!Number.isInteger(port)||port<1||port>65535)throw Error('Invalid port');
- const server=createServer();server.on('error',e=>{console.error(e.code==='EADDRINUSE'?'Port already in use; existing process preserved.':e.message);process.exitCode=1;});server.listen(port,'127.0.0.1',()=>console.log(`${meta.title}: http://127.0.0.1:${port}`));
+ const server=createServer();server.on('error',e=>{console.error(e.code==='EADDRINUSE'?'Port already in use; existing process preserved.':e.message);process.exitCode=1;});server.listen(port,'127.0.0.1',()=>{const url=`http://127.0.0.1:${port}`;console.log(`${meta.title}: ${url}`);if(process.argv.includes('--open'))openBrowser(url);console.log(offerToOpen(url)?'Press O to open it in your default browser, Ctrl+C to stop.':'Ctrl+C to stop.');});
  for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{server.close();server.closeIdleConnections();});
 }

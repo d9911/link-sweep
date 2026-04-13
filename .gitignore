@@ -1,6 +1,17 @@
+# Local settings and saved projects
+app/.env
+app/.env.*
+!app/.env.example
+app/data/
+
+# Tools and system files
 node_modules/
-runtime/
+*.log
+.vscode/
+desktop.ini
 .DS_Store
 Thumbs.db
-desktop.ini
-.folder-icon-backup.json
+Maintain.cmd
+
+# Local notes and old versions
+docs/archive/
