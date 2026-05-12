@@ -1,9 +1,77 @@
+// The page: takes the chosen folder, checks it and prepares the report.
 import {tr, msg} from './i18n.mjs';
-import {assert,stringifyCSV} from './lib.mjs';
-const decode=s=>s.replace(/&amp;/gi,'&').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/&quot;/gi,'"');
-function attributes(tag){const attrs={};for(const m of tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g))attrs[m[1].toLowerCase()]=decode(m[2]??m[3]??m[4]);return attrs;}
-function filePath(f){const p=(f.webkitRelativePath||f.name).replace(/\\/g,'/');assert(p&&!p.startsWith('/')&&!p.split('/').includes('..'),tr('Некорректный путь файла'));return p;}
-export const tool={id:'link-sweep',title:'Link Sweep',description:tr('Выберите файлы экспорта вместе (HTML и ресурсы); пути папки сохраняются при выборе папки. Проверяются href/src, файлы и ID. Внешние URL не загружаются; JS/CSS и динамические ссылки не анализируются.'),fields:[{key:'files',label:tr('Файлы локального экспорта (можно папку)'),type:'files',directory:true}],example:{},async run(v){assert(v.files?.length,tr('Выберите файлы экспорта'));const files=new Map(),ids=new Map(),html=new Map();for(const f of v.files){const p=filePath(f);assert(!files.has(p),tr('Повтор пути ')+p);files.set(p,f);}const paths=[...files.keys()];const root=paths.every(p=>p.includes('/')&&p.split('/')[0]===paths[0].split('/')[0])?paths[0].split('/')[0]+'/':'';const normalized=new Map([...files].map(([p,f])=>[p.slice(root.length),f]));for(const[p,f]of normalized)if(/\.html?$/i.test(p)){const text=(await f.text()).replace(/<!--[\s\S]*?-->/g,'').replace(/(<script\b[^>]*>)[\s\S]*?<\/script\s*>/gi,'$1</script>');assert(!/<base\b/i.test(text),tr('HTML с <base> не поддерживается: ')+p);html.set(p,text);const set=new Set();for(const tag of text.matchAll(/<[^>]+>/g)){const a=attributes(tag[0]);if(a.id)set.add(a.id);if(/^<a\b/i.test(tag[0])&&a.name)set.add(a.name);}ids.set(p,set);}assert(html.size,tr('HTML не найден'));const issues=[];let checked=0,external=0;for(const[p,text]of html)for(const tag of text.matchAll(/<[^>]+>/g)){const attrs=attributes(tag[0]);for(const key of['href','src'])if(key in attrs){const href=attrs[key].trim();if(!href||/^(?:data|javascript|mailto|tel):/i.test(href))continue;if(/^(?:[a-z][\w+.-]*:|\/\/)/i.test(href)){external++;continue;}checked++;let url,target;try{url=new URL(href,'https://local.invalid/'+p);target=decodeURIComponent(url.pathname.slice(1));}catch{issues.push({file:p,link:href,issue:tr('Некорректный URL')});continue;}if(!target||target.endsWith('/'))target+='index.html';if(!normalized.has(target)&&normalized.has(target+'/index.html'))target+='/index.html';if(!normalized.has(target)){issues.push({file:p,link:href,issue:tr('Файл отсутствует: ')+target});continue;}if(url.hash&&ids.has(target)){let id;try{id=decodeURIComponent(url.hash.slice(1));}catch{issues.push({file:p,link:href,issue:tr('Некорректный якорь')});continue;}if(!ids.get(target).has(id))issues.push({file:p,link:href,issue:tr('Якорь отсутствует: ')+id});}}}return{summary:msg`HTML: ${html.size}; внутренних ссылок: ${checked}; внешних пропущено: ${external}; ошибок: ${issues.length}`,table:{columns:[tr('Файл'),tr('Ссылка'),tr('Ошибка')],rows:issues.map(Object.values)},downloads:[{name:'broken-links.csv',type:'text/csv',data:stringifyCSV(issues,['file','link','issue'])}]};}};
+import {assert, stringifyCSV} from './lib.mjs';
+import {checkSite} from './check.mjs';
+import {reason, suggestion, kindTitle, kindAdvice} from './reasons.mjs';
 
-// Synthetic in-browser files for the explicit Example button; no disk access.
-tool.exampleFiles=async()=>({files:[new File(['<html><a href="page.html#ok">OK</a><a href="missing.html">Broken</a></html>'],'index.html',{type:'text/html'}),new File(['<html><h1 id="ok">OK</h1></html>'],'page.html',{type:'text/html'})]});
+function filePath(file) {
+  const path = (file.webkitRelativePath || file.name).replace(/\\/g, '/');
+  assert(path && !path.startsWith('/') && !path.split('/').includes('..'), tr('Некорректный путь файла'));
+  return path;
+}
+
+/** Path → reader. The name of the chosen folder is removed when all files are inside it. */
+function siteFiles(list) {
+  const files = new Map();
+  for (const file of list) {
+    const path = filePath(file);
+    assert(!files.has(path), tr('Повтор пути ') + path);
+    files.set(path, () => file.text());
+  }
+  const paths = [...files.keys()], folder = paths[0].split('/')[0] + '/';
+  return paths.every(path => path.startsWith(folder)) ? new Map([...files].map(([path, read]) => [path.slice(folder.length), read])) : files;
+}
+
+/** Rows for the page, joined by the reason. */
+function group(issues) {
+  const groups = new Map();
+  for (const issue of issues) {
+    if (!groups.has(issue.kind)) groups.set(issue.kind, {kind: issue.kind, severity: issue.severity, title: kindTitle(issue.kind), advice: kindAdvice(issue.kind), items: []});
+    groups.get(issue.kind).items.push({place: issue.file && `${issue.file}:${issue.line}:${issue.column}`, link: issue.link, reason: reason(issue), suggestion: suggestion(issue)});
+  }
+  return [...groups.values()];
+}
+
+export const tool = {
+  id: 'link-sweep',
+  title: 'Link Sweep',
+  description: tr('Находит ссылки, которые работают у вас на компьютере, но сломаются на сервере, и называет причину. Выберите папку готового сайта: файлы не покидают это устройство.'),
+  maxFiles: 20000,
+  fields: [
+    {key: 'files', label: tr('Папка готового сайта'), type: 'files', directory: true},
+    {key: 'hosting', label: tr('Где будет сайт'), type: 'select', options: [{value: 'pages', label: 'GitHub Pages'}, {value: 'other', label: tr('Другой сервер')}]},
+    {key: 'site', label: tr('Адрес сайта или папка на домене (необязательно)'), type: 'text', placeholder: 'https://name.github.io/project/'},
+  ],
+  example: {hosting: 'pages', site: 'https://name.github.io/project/'},
+  async run(values) {
+    assert(values.files?.length, tr('Выберите файлы экспорта'));
+    const files = siteFiles(values.files);
+    assert([...files.keys()].some(path => /\.html?$/i.test(path)), tr('HTML не найден'));
+    let result;
+    try { result = await checkSite(files, {site: values.site, pages: values.hosting === 'pages', strictTop: true}); }
+    catch (error) { throw error.message.startsWith('Invalid site address') ? Error(tr('Адрес сайта должен выглядеть как https://name.github.io/project/ или /project/')) : error; }
+    const based = result.issues.find(issue => issue.kind === 'base-tag');
+    assert(!based, tr('HTML с <base> не поддерживается: ') + based?.file);
+    const rows = result.issues.map(issue => ({...issue, issue: reason(issue)}))
+      .sort((a, b) => a.file.localeCompare(b.file, 'en') || a.line - b.line || a.column - b.column); // the table follows the files
+    return {
+      summary: msg`HTML: ${result.html}; внутренних ссылок: ${result.checked}; внешних пропущено: ${result.external}; ошибок: ${result.issues.length}`,
+      report: {numbers: [[result.html, tr('Страниц')], [result.checked, tr('Проверено ссылок')], [result.errors, tr('Сломано')], [result.warnings, tr('Предупреждений')]], groups: group(result.issues), clean: tr('Все внутренние ссылки ведут на место.')},
+      table: {columns: [tr('Файл'), tr('Ссылка'), tr('Ошибка')], rows: rows.map(row => [row.file, row.link, row.issue])},
+      downloads: [{name: 'broken-links.csv', type: 'text/csv', data: stringifyCSV(rows, ['severity', 'kind', 'file', 'line', 'column', 'link', 'issue', 'hint'])}],
+    };
+  },
+};
+
+// A small site made in memory for the Example button. Every page has one typical mistake.
+tool.exampleFiles = async () => {
+  const page = (name, body) => new File([`<!doctype html>\n<html lang="en">\n<body>\n${body}\n</body>\n</html>\n`], name, {type: 'text/html'});
+  return {files: [
+    page('index.html', '<h1>Studio</h1>\n<a href="about.html#team">Team</a>\n<img src="Logo.PNG" alt="">\n<a href="/prices.html">Prices</a>\n<a href="contcat.html">Contact</a>\n<script src="_app.js"></script>\n<a href="https://example.org">Partner</a>'),
+    page('about.html', '<h2 id="teams">Our team</h2>\n<a href="index.html">Home</a>'),
+    page('prices.html', '<a href="index.html">Home</a>'),
+    page('contact.html', '<a href="index.html">Home</a>'),
+    new File([''], 'logo.png', {type: 'image/png'}),
+    new File([''], '_app.js', {type: 'text/javascript'}),
+  ]};
+};

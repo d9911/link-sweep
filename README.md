@@ -10,7 +10,7 @@
 
 <img alt="No dependencies" src="https://img.shields.io/badge/No%20dependencies-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgM2w4IDR2MTBsLTggNC04LTRWN3pNNCA3bDggNCA4LTRNMTIgMTF2MTAiLz48L3N2Zz4%3D&amp;logoColor=white"> <img alt="No upload" src="https://img.shields.io/badge/No%20upload-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNSAxMWgxNHYxMEg1ek04IDExVjdjMC01IDgtNSA4IDB2NCIvPjwvc3ZnPg%3D%3D&amp;logoColor=white"> <img alt="Works offline" src="https://img.shields.io/badge/Works%20offline-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYy01IDUtNSAxMyAwIDE4TTEyIDNjNSA1IDUgMTMgMCAxOE0xMiAzYTkgOSAwIDEgMCAwIDE4IDkgOSAwIDEgMCAwLTE4Ii8%2BPC9zdmc%2B&amp;logoColor=white"> <img alt="EN RU ES interface" src="https://img.shields.io/badge/EN%20RU%20ES%20interface-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYy01IDUtNSAxMyAwIDE4TTEyIDNjNSA1IDUgMTMgMCAxOE0xMiAzYTkgOSAwIDEgMCAwIDE4IDkgOSAwIDEgMCAwLTE4Ii8%2BPC9zdmc%2B&amp;logoColor=white">
 
-Check the links inside a finished website before you publish it.
+Find the links that work on your computer and break on GitHub Pages, and see the reason.
 
 <a href="#quick"><img alt="Windows 10/11" src="https://img.shields.io/badge/Windows%2010%2F11-0078D4?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMiAyaDkuNXY5LjVIMnpNMTIuNSAySDIydjkuNWgtOS41MDB6TTIgMTIuNTAwaDkuNTAwVjIySDJ6TTEyLjUwMCAxMi41MDBIMjJWMjJoLTkuNTAweiIvPjwvc3ZnPg%3D%3D&amp;logoColor=white"></a> <a href="#quick"><img alt="macOS" src="https://img.shields.io/badge/macOS-000000?style=for-the-badge&amp;logo=apple&amp;logoColor=white"></a> <a href="#quick"><img alt="Linux" src="https://img.shields.io/badge/Linux-E95420?style=for-the-badge&amp;logo=linux&amp;logoColor=white"></a>
 
@@ -24,9 +24,9 @@ Check the links inside a finished website before you publish it.
 
 <table>
 <tr>
-<td width="33%" valign="top"><h3>🔗 Pages and files</h3>finds links to files that are not there</td>
-<td width="33%" valign="top"><h3>⚓ Anchors</h3>finds links to a place in the page that does not exist</td>
-<td width="33%" valign="top"><h3>🧾 List of errors</h3>file, link and reason in one CSV</td>
+<td width="33%" valign="top"><h3>🔎 Names the reason</h3>wrong letter case, a site in a folder, a file hidden by Jekyll, a file that is not in Git</td>
+<td width="33%" valign="top"><h3>💡 Suggests a fix</h3>shows the line and the closest file or anchor that exists</td>
+<td width="33%" valign="top"><h3>🧰 Three ways to run</h3>a page in the browser, a command in the terminal, a GitHub Action</td>
 </tr>
 <tr>
 <td width="33%" valign="top"><h3>🔒 Stays with you</h3>files and texts are processed in your browser and are not uploaded</td>
@@ -66,15 +66,34 @@ The page opens in your browser at <http://127.0.0.1:8825>. Press <kbd>O</kbd> in
 
 ## 🧭 How to use it
 
-1. Press **Example** to see a ready sample, or enter your own data.
-2. Press **Run** and check the result.
+1. Press **Example** to see a ready sample, or choose the folder of your site.
+2. Press **Check links** and check the result.
 3. Download the file.
+
+## 🧰 Check from the terminal and on GitHub
+
+On Windows, drop the folder of the site on <code>commands/windows/Check.cmd</code>. On macOS and Linux:
+
+```sh
+sh commands/linux/check.sh <folder> --pages --git --site https://name.github.io/project/
+```
+
+<code>--pages</code> follows the rules of GitHub Pages, <code>--git</code> finds files that are not in Git, <code>--help</code> lists the rest. The exit code is 1 when there are errors.
+
+In a GitHub workflow, after the build:
+
+```yaml
+- uses: d9911/link-sweep@main
+  with:
+    folder: dist
+    site: https://name.github.io/project/
+```
 
 ## ⚙️ How it works
 
 ```mermaid
 flowchart LR
-  A["Your data"] --> B["Check of every line"] --> C["Result on the screen"] --> D["broken-links.csv"]
+  A["Your data"] --> B["Every link against the files"] --> C["Result on the screen"] --> D["broken-links.csv"]
 ```
 
 ## 🗂️ Structure
@@ -82,6 +101,7 @@ flowchart LR
 ```text
 index.html      preview with the start command
 commands/       what you start: Windows, macOS, Linux
+app/cli.mjs     check from the terminal
 app/server.mjs  local server
 app/src/        page: styles, scripts
 app/tests/      tests
@@ -98,7 +118,7 @@ docs/           translations, pictures
 
 ## 📌 Good to know
 
-- Outside links are only counted, not opened. Links made by scripts and styles are not checked.
+- Outside links are only counted, not opened. Links made by scripts are not checked.
 - Saved projects are not encrypted, and clearing the browser data removes them. Keep the downloaded files.
 
 ## ⚖️ Author and licence

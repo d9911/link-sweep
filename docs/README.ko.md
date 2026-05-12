@@ -10,7 +10,7 @@
 
 <img alt="No dependencies" src="https://img.shields.io/badge/No%20dependencies-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgM2w4IDR2MTBsLTggNC04LTRWN3pNNCA3bDggNCA4LTRNMTIgMTF2MTAiLz48L3N2Zz4%3D&amp;logoColor=white"> <img alt="No upload" src="https://img.shields.io/badge/No%20upload-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNSAxMWgxNHYxMEg1ek04IDExVjdjMC01IDgtNSA4IDB2NCIvPjwvc3ZnPg%3D%3D&amp;logoColor=white"> <img alt="Works offline" src="https://img.shields.io/badge/Works%20offline-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYy01IDUtNSAxMyAwIDE4TTEyIDNjNSA1IDUgMTMgMCAxOE0xMiAzYTkgOSAwIDEgMCAwIDE4IDkgOSAwIDEgMCAwLTE4Ii8%2BPC9zdmc%2B&amp;logoColor=white"> <img alt="EN RU ES interface" src="https://img.shields.io/badge/EN%20RU%20ES%20interface-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYy01IDUtNSAxMyAwIDE4TTEyIDNjNSA1IDUgMTMgMCAxOE0xMiAzYTkgOSAwIDEgMCAwIDE4IDkgOSAwIDEgMCAwLTE4Ii8%2BPC9zdmc%2B&amp;logoColor=white">
 
-완성된 웹사이트의 내부 링크를 게시 전에 확인합니다.
+내 컴퓨터에서는 열리지만 GitHub Pages에서 깨지는 링크를 찾고 이유를 알려 줍니다.
 
 <a href="#quick"><img alt="Windows 10/11" src="https://img.shields.io/badge/Windows%2010%2F11-0078D4?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMiAyaDkuNXY5LjVIMnpNMTIuNSAySDIydjkuNWgtOS41MDB6TTIgMTIuNTAwaDkuNTAwVjIySDJ6TTEyLjUwMCAxMi41MDBIMjJWMjJoLTkuNTAweiIvPjwvc3ZnPg%3D%3D&amp;logoColor=white"></a> <a href="#quick"><img alt="macOS" src="https://img.shields.io/badge/macOS-000000?style=for-the-badge&amp;logo=apple&amp;logoColor=white"></a> <a href="#quick"><img alt="Linux" src="https://img.shields.io/badge/Linux-E95420?style=for-the-badge&amp;logo=linux&amp;logoColor=white"></a>
 
@@ -24,9 +24,9 @@
 
 <table>
 <tr>
-<td width="33%" valign="top"><h3>🔗 페이지와 파일</h3>없는 파일로 가는 링크를 찾습니다</td>
-<td width="33%" valign="top"><h3>⚓ 앵커</h3>페이지에 없는 위치로 가는 링크를 찾습니다</td>
-<td width="33%" valign="top"><h3>🧾 오류 목록</h3>파일, 링크, 이유를 CSV 하나에</td>
+<td width="33%" valign="top"><h3>🔎 이유를 알려 줌</h3>대소문자 차이, 폴더 안의 사이트, Jekyll이 숨기는 파일, Git에 없는 파일</td>
+<td width="33%" valign="top"><h3>💡 고칠 방법 제안</h3>해당 줄과 가장 비슷한 실제 파일이나 앵커를 보여 줍니다</td>
+<td width="33%" valign="top"><h3>🧰 세 가지 실행 방법</h3>브라우저 페이지, 터미널 명령, GitHub Action</td>
 </tr>
 <tr>
 <td width="33%" valign="top"><h3>🔒 내 컴퓨터에 남음</h3>파일과 글은 브라우저에서 처리되며 업로드되지 않습니다</td>
@@ -66,15 +66,34 @@
 
 ## 🧭 사용 방법
 
-1. **Example**을 눌러 견본을 보거나 내 데이터를 입력합니다.
-2. **Run**을 누르고 결과를 확인합니다.
+1. **Example**을 눌러 견본을 보거나 내 사이트 폴더를 선택합니다.
+2. **Check links**을 누르고 결과를 확인합니다.
 3. 파일을 내려받습니다.
+
+## 🧰 터미널과 GitHub에서 확인하기
+
+Windows에서는 사이트 폴더를 <code>commands/windows/Check.cmd</code> 위에 놓습니다. macOS와 Linux에서는:
+
+```sh
+sh commands/linux/check.sh <folder> --pages --git --site https://name.github.io/project/
+```
+
+<code>--pages</code>는 GitHub Pages 규칙을 따르고, <code>--git</code>은 Git에 없는 파일을 찾으며, <code>--help</code>는 나머지 옵션을 보여 줍니다. 오류가 있으면 종료 코드는 1입니다.
+
+GitHub 워크플로에서는 빌드 다음에:
+
+```yaml
+- uses: d9911/link-sweep@main
+  with:
+    folder: dist
+    site: https://name.github.io/project/
+```
 
 ## ⚙️ 작동 방식
 
 ```mermaid
 flowchart LR
-  A["내 데이터"] --> B["모든 줄 확인"] --> C["화면의 결과"] --> D["broken-links.csv"]
+  A["내 데이터"] --> B["모든 링크를 파일과 대조"] --> C["화면의 결과"] --> D["broken-links.csv"]
 ```
 
 ## 🗂️ 구조
@@ -82,6 +101,7 @@ flowchart LR
 ```text
 index.html      실행 명령이 있는 미리 보기
 commands/       실행 파일: Windows, macOS, Linux
+app/cli.mjs     터미널 확인
 app/server.mjs  로컬 서버
 app/src/        페이지: 스타일, 스크립트
 app/tests/      테스트
@@ -98,7 +118,7 @@ docs/           번역, 그림
 
 ## 📌 알아 두기
 
-- 외부 링크는 세기만 하고 열지 않습니다. 스크립트와 스타일이 만드는 링크는 확인하지 않습니다.
+- 외부 링크는 세기만 하고 열지 않습니다. 스크립트가 만드는 링크는 확인하지 않습니다.
 - 저장한 프로젝트는 암호화되지 않으며 브라우저 데이터를 지우면 사라집니다. 내려받은 파일을 보관하세요.
 
 ## ⚖️ 저작자와 라이선스

@@ -10,7 +10,7 @@
 
 <img alt="No dependencies" src="https://img.shields.io/badge/No%20dependencies-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgM2w4IDR2MTBsLTggNC04LTRWN3pNNCA3bDggNCA4LTRNMTIgMTF2MTAiLz48L3N2Zz4%3D&amp;logoColor=white"> <img alt="No upload" src="https://img.shields.io/badge/No%20upload-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNSAxMWgxNHYxMEg1ek04IDExVjdjMC01IDgtNSA4IDB2NCIvPjwvc3ZnPg%3D%3D&amp;logoColor=white"> <img alt="Works offline" src="https://img.shields.io/badge/Works%20offline-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYy01IDUtNSAxMyAwIDE4TTEyIDNjNSA1IDUgMTMgMCAxOE0xMiAzYTkgOSAwIDEgMCAwIDE4IDkgOSAwIDEgMCAwLTE4Ii8%2BPC9zdmc%2B&amp;logoColor=white"> <img alt="EN RU ES interface" src="https://img.shields.io/badge/EN%20RU%20ES%20interface-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYy01IDUtNSAxMyAwIDE4TTEyIDNjNSA1IDUgMTMgMCAxOE0xMiAzYTkgOSAwIDEgMCAwIDE4IDkgOSAwIDEgMCAwLTE4Ii8%2BPC9zdmc%2B&amp;logoColor=white">
 
-在发布之前检查成品网站内部的链接。
+找出在你电脑上正常、到 GitHub Pages 上却失效的链接，并说明原因。
 
 <a href="#quick"><img alt="Windows 10/11" src="https://img.shields.io/badge/Windows%2010%2F11-0078D4?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMiAyaDkuNXY5LjVIMnpNMTIuNSAySDIydjkuNWgtOS41MDB6TTIgMTIuNTAwaDkuNTAwVjIySDJ6TTEyLjUwMCAxMi41MDBIMjJWMjJoLTkuNTAweiIvPjwvc3ZnPg%3D%3D&amp;logoColor=white"></a> <a href="#quick"><img alt="macOS" src="https://img.shields.io/badge/macOS-000000?style=for-the-badge&amp;logo=apple&amp;logoColor=white"></a> <a href="#quick"><img alt="Linux" src="https://img.shields.io/badge/Linux-E95420?style=for-the-badge&amp;logo=linux&amp;logoColor=white"></a>
 
@@ -24,9 +24,9 @@
 
 <table>
 <tr>
-<td width="33%" valign="top"><h3>🔗 页面与文件</h3>找出指向不存在文件的链接</td>
-<td width="33%" valign="top"><h3>⚓ 锚点</h3>找出指向页面中不存在位置的链接</td>
-<td width="33%" valign="top"><h3>🧾 错误清单</h3>文件、链接和原因汇总在一个 CSV 中</td>
+<td width="33%" valign="top"><h3>🔎 说明原因</h3>字母大小写不同、网站位于子文件夹、文件被 Jekyll 隐藏或未加入 Git</td>
+<td width="33%" valign="top"><h3>💡 给出建议</h3>显示所在行，以及最接近的现有文件或锚点</td>
+<td width="33%" valign="top"><h3>🧰 三种运行方式</h3>浏览器页面、终端命令、GitHub Action</td>
 </tr>
 <tr>
 <td width="33%" valign="top"><h3>🔒 数据留在本地</h3>文件和文字在浏览器中处理，不会上传</td>
@@ -66,15 +66,34 @@
 
 ## 🧭 使用方法
 
-1. 点击 **Example** 查看现成示例，或输入自己的数据。
-2. 点击 **Run** 并检查结果。
+1. 点击 **Example** 查看现成示例，或选择你的网站文件夹。
+2. 点击 **Check links** 并检查结果。
 3. 下载文件。
+
+## 🧰 在终端和 GitHub 上检查
+
+在 Windows 上，把网站文件夹拖到 <code>commands/windows/Check.cmd</code>。在 macOS 和 Linux 上：
+
+```sh
+sh commands/linux/check.sh <folder> --pages --git --site https://name.github.io/project/
+```
+
+<code>--pages</code> 按 GitHub Pages 的规则检查，<code>--git</code> 找出未加入 Git 的文件，<code>--help</code> 列出其余选项。有错误时退出码为 1。
+
+在 GitHub 工作流中，构建之后：
+
+```yaml
+- uses: d9911/link-sweep@main
+  with:
+    folder: dist
+    site: https://name.github.io/project/
+```
 
 ## ⚙️ 工作原理
 
 ```mermaid
 flowchart LR
-  A["你的数据"] --> B["检查每一行"] --> C["屏幕上的结果"] --> D["broken-links.csv"]
+  A["你的数据"] --> B["将每个链接与文件核对"] --> C["屏幕上的结果"] --> D["broken-links.csv"]
 ```
 
 ## 🗂️ 目录结构
@@ -82,6 +101,7 @@ flowchart LR
 ```text
 index.html      含启动命令的预览页
 commands/       启动文件：Windows、macOS、Linux
+app/cli.mjs     终端检查
 app/server.mjs  本地服务器
 app/src/        页面：样式、脚本
 app/tests/      测试
@@ -98,7 +118,7 @@ docs/           翻译、图片
 
 ## 📌 注意事项
 
-- 外部链接只计数，不会打开。脚本和样式生成的链接不在检查范围内。
+- 外部链接只计数，不会打开。脚本生成的链接不在检查范围内。
 - 保存的项目未加密，清除浏览器数据会将其删除。请保留下载的文件。
 
 ## ⚖️ 作者与许可证

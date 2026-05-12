@@ -10,7 +10,7 @@
 
 <img alt="No dependencies" src="https://img.shields.io/badge/No%20dependencies-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgM2w4IDR2MTBsLTggNC04LTRWN3pNNCA3bDggNCA4LTRNMTIgMTF2MTAiLz48L3N2Zz4%3D&amp;logoColor=white"> <img alt="No upload" src="https://img.shields.io/badge/No%20upload-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNSAxMWgxNHYxMEg1ek04IDExVjdjMC01IDgtNSA4IDB2NCIvPjwvc3ZnPg%3D%3D&amp;logoColor=white"> <img alt="Works offline" src="https://img.shields.io/badge/Works%20offline-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYy01IDUtNSAxMyAwIDE4TTEyIDNjNSA1IDUgMTMgMCAxOE0xMiAzYTkgOSAwIDEgMCAwIDE4IDkgOSAwIDEgMCAwLTE4Ii8%2BPC9zdmc%2B&amp;logoColor=white"> <img alt="EN RU ES interface" src="https://img.shields.io/badge/EN%20RU%20ES%20interface-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYy01IDUtNSAxMyAwIDE4TTEyIDNjNSA1IDUgMTMgMCAxOE0xMiAzYTkgOSAwIDEgMCAwIDE4IDkgOSAwIDEgMCAwLTE4Ii8%2BPC9zdmc%2B&amp;logoColor=white">
 
-Проверьте ссылки внутри готового сайта до публикации.
+Находит ссылки, которые работают на вашем компьютере, но ломаются на GitHub Pages, и называет причину.
 
 <a href="#quick"><img alt="Windows 10/11" src="https://img.shields.io/badge/Windows%2010%2F11-0078D4?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMiAyaDkuNXY5LjVIMnpNMTIuNSAySDIydjkuNWgtOS41MDB6TTIgMTIuNTAwaDkuNTAwVjIySDJ6TTEyLjUwMCAxMi41MDBIMjJWMjJoLTkuNTAweiIvPjwvc3ZnPg%3D%3D&amp;logoColor=white"></a> <a href="#quick"><img alt="macOS" src="https://img.shields.io/badge/macOS-000000?style=for-the-badge&amp;logo=apple&amp;logoColor=white"></a> <a href="#quick"><img alt="Linux" src="https://img.shields.io/badge/Linux-E95420?style=for-the-badge&amp;logo=linux&amp;logoColor=white"></a>
 
@@ -24,9 +24,9 @@
 
 <table>
 <tr>
-<td width="33%" valign="top"><h3>🔗 Страницы и файлы</h3>находит ссылки на файлы, которых нет</td>
-<td width="33%" valign="top"><h3>⚓ Якоря</h3>находит ссылки на несуществующее место страницы</td>
-<td width="33%" valign="top"><h3>🧾 Список ошибок</h3>файл, ссылка и причина в одном CSV</td>
+<td width="33%" valign="top"><h3>🔎 Называет причину</h3>другой регистр букв, сайт в папке, файл скрыт Jekyll или не добавлен в Git</td>
+<td width="33%" valign="top"><h3>💡 Подсказывает исправление</h3>показывает строку и самый похожий файл или якорь</td>
+<td width="33%" valign="top"><h3>🧰 Три способа запуска</h3>страница в браузере, команда в терминале, GitHub Action</td>
 </tr>
 <tr>
 <td width="33%" valign="top"><h3>🔒 Остаётся у вас</h3>файлы и тексты обрабатываются в браузере и никуда не отправляются</td>
@@ -66,15 +66,34 @@
 
 ## 🧭 Как пользоваться
 
-1. Нажмите **Пример**, чтобы увидеть готовый образец, или введите свои данные.
-2. Нажмите **Обработать** и проверьте результат.
+1. Нажмите **Пример**, чтобы увидеть готовый образец, или выберите папку своего сайта.
+2. Нажмите **Проверить ссылки** и проверьте результат.
 3. Скачайте файл.
+
+## 🧰 Проверка из терминала и на GitHub
+
+В Windows перетащите папку сайта на <code>commands/windows/Check.cmd</code>. В macOS и Linux:
+
+```sh
+sh commands/linux/check.sh <folder> --pages --git --site https://name.github.io/project/
+```
+
+<code>--pages</code> учитывает правила GitHub Pages, <code>--git</code> находит файлы, которых нет в Git, <code>--help</code> показывает остальное. Если есть ошибки, код завершения 1.
+
+В процессе GitHub, после сборки:
+
+```yaml
+- uses: d9911/link-sweep@main
+  with:
+    folder: dist
+    site: https://name.github.io/project/
+```
 
 ## ⚙️ Как это работает
 
 ```mermaid
 flowchart LR
-  A["Ваши данные"] --> B["Проверка каждой строки"] --> C["Результат на экране"] --> D["broken-links.csv"]
+  A["Ваши данные"] --> B["Каждая ссылка сверяется с файлами"] --> C["Результат на экране"] --> D["broken-links.csv"]
 ```
 
 ## 🗂️ Структура
@@ -82,6 +101,7 @@ flowchart LR
 ```text
 index.html      предпросмотр с командой запуска
 commands/       то, что запускается: Windows, macOS, Linux
+app/cli.mjs     проверка из терминала
 app/server.mjs  локальный сервер
 app/src/        страница: стили, скрипты
 app/tests/      тесты
@@ -98,7 +118,7 @@ docs/           переводы, картинки
 
 ## 📌 Полезно знать
 
-- Внешние ссылки только считаются, но не открываются. Ссылки из скриптов и стилей не проверяются.
+- Внешние ссылки только считаются, но не открываются. Ссылки, которые создают скрипты, не проверяются.
 - Сохранённые проекты не шифруются и пропадут при очистке данных браузера. Храните скачанные файлы.
 
 ## ⚖️ Автор и лицензия

@@ -1,0 +1,30 @@
+name: Link Sweep
+description: Finds links that work on your computer and break on GitHub Pages, and names the reason.
+author: Denis Gutsuliak
+branding:
+  icon: link
+  color: blue
+inputs:
+  folder:
+    description: Folder of the finished site
+    default: .
+  site:
+    description: Address of the published site, https://name.github.io/project/ or /project/
+    default: ''
+  pages:
+    description: Follow the rules of GitHub Pages (Jekyll, start page, addresses without .html)
+    default: 'true'
+  ignore:
+    description: Files whose links are not checked, one glob per line
+    default: ''
+  strict:
+    description: Fail on warnings too
+    default: 'false'
+outputs:
+  errors:
+    description: Number of errors
+  warnings:
+    description: Number of warnings
+runs:
+  using: node24
+  main: app/action.mjs

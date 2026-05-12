@@ -10,7 +10,7 @@
 
 <img alt="No dependencies" src="https://img.shields.io/badge/No%20dependencies-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgM2w4IDR2MTBsLTggNC04LTRWN3pNNCA3bDggNCA4LTRNMTIgMTF2MTAiLz48L3N2Zz4%3D&amp;logoColor=white"> <img alt="No upload" src="https://img.shields.io/badge/No%20upload-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNSAxMWgxNHYxMEg1ek04IDExVjdjMC01IDgtNSA4IDB2NCIvPjwvc3ZnPg%3D%3D&amp;logoColor=white"> <img alt="Works offline" src="https://img.shields.io/badge/Works%20offline-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYy01IDUtNSAxMyAwIDE4TTEyIDNjNSA1IDUgMTMgMCAxOE0xMiAzYTkgOSAwIDEgMCAwIDE4IDkgOSAwIDEgMCAwLTE4Ii8%2BPC9zdmc%2B&amp;logoColor=white"> <img alt="EN RU ES interface" src="https://img.shields.io/badge/EN%20RU%20ES%20interface-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYy01IDUtNSAxMyAwIDE4TTEyIDNjNSA1IDUgMTMgMCAxOE0xMiAzYTkgOSAwIDEgMCAwIDE4IDkgOSAwIDEgMCAwLTE4Ii8%2BPC9zdmc%2B&amp;logoColor=white">
 
-完成したサイトの内部リンクを、公開前に確認します。
+手元では動くのに GitHub Pages で切れるリンクを見つけ、理由を示します。
 
 <a href="#quick"><img alt="Windows 10/11" src="https://img.shields.io/badge/Windows%2010%2F11-0078D4?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMiAyaDkuNXY5LjVIMnpNMTIuNSAySDIydjkuNWgtOS41MDB6TTIgMTIuNTAwaDkuNTAwVjIySDJ6TTEyLjUwMCAxMi41MDBIMjJWMjJoLTkuNTAweiIvPjwvc3ZnPg%3D%3D&amp;logoColor=white"></a> <a href="#quick"><img alt="macOS" src="https://img.shields.io/badge/macOS-000000?style=for-the-badge&amp;logo=apple&amp;logoColor=white"></a> <a href="#quick"><img alt="Linux" src="https://img.shields.io/badge/Linux-E95420?style=for-the-badge&amp;logo=linux&amp;logoColor=white"></a>
 
@@ -24,9 +24,9 @@
 
 <table>
 <tr>
-<td width="33%" valign="top"><h3>🔗 ページとファイル</h3>存在しないファイルへのリンクを検出</td>
-<td width="33%" valign="top"><h3>⚓ アンカー</h3>ページ内に存在しない場所へのリンクを検出</td>
-<td width="33%" valign="top"><h3>🧾 エラー一覧</h3>ファイル、リンク、理由を 1 つの CSV に</td>
+<td width="33%" valign="top"><h3>🔎 理由を示す</h3>大文字と小文字の違い、フォルダー内のサイト、Jekyll が隠すファイル、Git にないファイル</td>
+<td width="33%" valign="top"><h3>💡 修正案を出す</h3>該当する行と、最も近い実在のファイルやアンカーを表示</td>
+<td width="33%" valign="top"><h3>🧰 3 つの使い方</h3>ブラウザーのページ、ターミナルのコマンド、GitHub Action</td>
 </tr>
 <tr>
 <td width="33%" valign="top"><h3>🔒 手元にとどまる</h3>ファイルと文章はブラウザー内で処理され、送信されません</td>
@@ -66,15 +66,34 @@
 
 ## 🧭 使い方
 
-1. **Example** を押して見本を見るか、自分のデータを入力します。
-2. **Run** を押して結果を確認します。
+1. **Example** を押して見本を見るか、自分のサイトのフォルダーを選びます。
+2. **Check links** を押して結果を確認します。
 3. ファイルをダウンロードします。
+
+## 🧰 ターミナルと GitHub で確認する
+
+Windows では、サイトのフォルダーを <code>commands/windows/Check.cmd</code> にドロップします。macOS と Linux では：
+
+```sh
+sh commands/linux/check.sh <folder> --pages --git --site https://name.github.io/project/
+```
+
+<code>--pages</code> は GitHub Pages の規則に従い、<code>--git</code> は Git にないファイルを見つけ、<code>--help</code> は残りの設定を表示します。エラーがあれば終了コードは 1 です。
+
+GitHub のワークフローでは、ビルドの後に：
+
+```yaml
+- uses: d9911/link-sweep@main
+  with:
+    folder: dist
+    site: https://name.github.io/project/
+```
 
 ## ⚙️ 仕組み
 
 ```mermaid
 flowchart LR
-  A["自分のデータ"] --> B["すべての行を確認"] --> C["画面の結果"] --> D["broken-links.csv"]
+  A["自分のデータ"] --> B["すべてのリンクをファイルと照合"] --> C["画面の結果"] --> D["broken-links.csv"]
 ```
 
 ## 🗂️ 構成
@@ -82,6 +101,7 @@ flowchart LR
 ```text
 index.html      起動コマンド付きのプレビュー
 commands/       起動用ファイル：Windows、macOS、Linux
+app/cli.mjs     ターミナルからの確認
 app/server.mjs  ローカルサーバー
 app/src/        ページ：スタイル、スクリプト
 app/tests/      テスト
@@ -98,7 +118,7 @@ docs/           翻訳、画像
 
 ## 📌 知っておきたいこと
 
-- 外部リンクは数えるだけで開きません。スクリプトやスタイルが作るリンクは対象外です。
+- 外部リンクは数えるだけで開きません。スクリプトが作るリンクは対象外です。
 - 保存したプロジェクトは暗号化されず、ブラウザーのデータを消去すると失われます。ダウンロードしたファイルを保管してください。
 
 ## ⚖️ 作者とライセンス
