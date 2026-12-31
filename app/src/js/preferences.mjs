@@ -1,4 +1,4 @@
-export const LANGUAGES = ['ru', 'en', 'es'];
+export const LANGUAGES = ['en', 'es', 'ru', 'zh', 'ja', 'ko', 'pt'];
 export const THEMES = ['system', 'light', 'dark'];
 export function detectLanguage(languages = []) {
   return languages.map(value => String(value).trim().toLowerCase().split(/[-_]/)[0]).find(value => LANGUAGES.includes(value)) || 'en';

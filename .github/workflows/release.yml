@@ -1,0 +1,224 @@
+name: Release
+
+# A push to main with a version that has no release yet builds every file, installs and starts it,
+# and only then publishes the release. The same version is never released twice.
+# A manual start only builds and checks the files and leaves them on the page of the run.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      build: ${{ steps.plan.outputs.build }}
+      publish: ${{ steps.plan.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - id: plan
+        name: Is this version already released
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          version=$(node app/cli.mjs --version)
+          released=$(gh release list --limit 1000 --json tagName --jq "any(.[]; .tagName == \"v$version\")")
+          publish=true
+          if [ "$released" = true ] || [ "$MANUAL" = true ]; then publish=false; fi
+          build=$publish
+          if [ "$MANUAL" = true ]; then build=true; fi
+          printf 'version=%s\nbuild=%s\npublish=%s\n' "$version" "$build" "$publish" | tee -a "$GITHUB_OUTPUT"
+      - name: The version is described in docs/CHANGELOG.md, the tests pass
+        if: steps.plan.outputs.build == 'true'
+        run: |
+          node tools/release.mjs plan
+          cd app && node --test "tests/*.test.mjs"
+
+  build:
+    name: Build for Windows and Linux
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends nsis rpm squashfs-tools zstd zip
+      - run: node tools/build.mjs small linux windows
+      - uses: actions/upload-artifact@v7
+        with:
+          name: files
+          path: |
+            build/*.exe
+            build/*.zip
+            build/*.deb
+            build/*.rpm
+            build/*.zst
+            build/*.gz
+            build/*.AppImage
+          if-no-files-found: error
+          compression-level: 0
+
+  macos:
+    name: Build for macOS
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
+    # The Intel machine packs both processors: nothing is compiled.
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: node tools/build.mjs macos
+      - uses: actions/upload-artifact@v7
+        with:
+          name: files-macos
+          path: |
+            build/*.dmg
+            build/*.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  try-windows:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, os: windows-2025 }
+          - { arch: arm64, os: windows-11-arm }
+    name: Install on Windows, ${{ matrix.arch }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v8
+        with:
+          name: files
+          path: files
+      - name: Install, start, remove while it works
+        shell: pwsh
+        run: |
+          $setup = (Get-Item "files/*-windows-${{ matrix.arch }}-setup.exe").FullName
+          $folder = Join-Path $env:LOCALAPPDATA 'Programs\Link Sweep'
+          $install = Start-Process $setup -ArgumentList '/S' -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Setup failed: $($install.ExitCode)" }
+          node tools/smoke.mjs "$folder\link-sweep.cmd" "$folder\LinkSweep.exe"
+          if ($LASTEXITCODE -ne 0) { throw 'The installed application does not work' }
+          $remove = Start-Process "$folder\Uninstall.exe" -ArgumentList '/S', "_?=$folder" -Wait -PassThru
+          if ($remove.ExitCode -ne 0) { throw "Uninstall failed: $($remove.ExitCode)" }
+          if (Test-Path "$folder\runtime") { throw 'Files are still there' }
+      - name: Portable archive
+        shell: pwsh
+        run: |
+          Expand-Archive "files/*-windows-${{ matrix.arch }}-portable.zip" "$env:RUNNER_TEMP\portable"
+          $folder = (Get-ChildItem "$env:RUNNER_TEMP\portable" -Directory).FullName
+          node tools/smoke.mjs "$folder\link-sweep.cmd" "$folder\LinkSweep.exe"
+          if ($LASTEXITCODE -ne 0) { throw 'The portable application does not work' }
+
+  try-macos:
+    name: Open on macOS
+    needs: macos
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v8
+        with:
+          name: files-macos
+          path: files
+      - name: Copy the application from each disk image, start the Intel one
+        run: |
+          for arch in arm64 x86_64; do
+            hdiutil attach -quiet -nobrowse -mountpoint "$RUNNER_TEMP/image-$arch" files/*-macos-$arch.dmg
+            mkdir "$RUNNER_TEMP/$arch"
+            ditto "$RUNNER_TEMP/image-$arch/Link Sweep.app" "$RUNNER_TEMP/$arch/Link Sweep.app"
+            hdiutil detach -quiet "$RUNNER_TEMP/image-$arch"
+            codesign --verify --strict "$RUNNER_TEMP/$arch/Link Sweep.app"
+            test "$(lipo -archs "$RUNNER_TEMP/$arch/Link Sweep.app/Contents/Resources/runtime/node")" = "$arch"
+          done
+          node tools/smoke.mjs "$RUNNER_TEMP/x86_64/Link Sweep.app/Contents/MacOS/link-sweep"
+
+  try-linux:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: 'Ubuntu 22.04', image: 'ubuntu:22.04', os: ubuntu-24.04, file: '*_amd64.deb', install: 'apt-get update && apt-get install -y' }
+          - { system: 'Debian 12, ARM64', image: 'debian:12', os: ubuntu-24.04-arm, file: '*_arm64.deb', install: 'apt-get update && apt-get install -y' }
+          - { system: Fedora, image: 'fedora:latest', os: ubuntu-24.04, file: '*-x86_64.rpm', install: 'dnf install -y' }
+          - { system: 'Arch Linux', image: 'archlinux:latest', os: ubuntu-24.04, file: '*-x86_64.pkg.tar.zst', install: 'pacman -Syu --noconfirm && pacman -U --noconfirm' }
+    name: Install on ${{ matrix.system }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: files
+          path: files
+      - name: Install the package and start it with the Node.js inside
+        run: |
+          docker run --rm -v "$PWD:/project" -w /project ${{ matrix.image }} sh -ec \
+            '${{ matrix.install }} ./files/${{ matrix.file }}; /opt/link-sweep/runtime/node tools/smoke.mjs link-sweep'
+      - name: AppImage and archive
+        run: |
+          arch=$(uname -m)
+          chmod +x files/*-$arch.AppImage
+          tar -xzf files/*-linux-$arch.tar.gz -C "$RUNNER_TEMP"
+          folder=$(echo "$RUNNER_TEMP"/LinkSweep-*)
+          APPIMAGE_EXTRACT_AND_RUN=1 "$folder/runtime/node" tools/smoke.mjs "$(echo "$PWD"/files/*-$arch.AppImage)"
+          sleep 2; pkill -f app/server.mjs || true; sleep 2
+          "$folder/runtime/node" tools/smoke.mjs "$folder/link-sweep"
+
+  publish:
+    name: Publish
+    needs: [plan, try-windows, try-macos, try-linux]
+    if: needs.plan.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - name: Every file is here, checksums and the description
+        run: |
+          node tools/release.mjs check files
+          mv files/NOTES.md .
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: gh release create "v$VERSION" files/* --target "$GITHUB_SHA" --latest --title "Link Sweep $VERSION" --notes-file NOTES.md

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Link Sweep
+Comment=Find the links that work on your computer and break on GitHub Pages
+Comment[es]=Encuentra los enlaces que funcionan en tu ordenador y se rompen en GitHub Pages
+Comment[ru]=Находит ссылки, которые работают на компьютере, но ломаются на GitHub Pages
+Exec=@EXEC@
+Icon=link-sweep
+Terminal=false
+Categories=Development;WebDevelopment;
+Keywords=links;404;site;GitHub Pages;

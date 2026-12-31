@@ -1,0 +1,73 @@
+name: Check
+
+# Tests on three systems, then Link Sweep checks its own site with its own action.
+# A push to main also publishes the site on GitHub Pages.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, node: '24' }
+          - { os: ubuntu-24.04, node: '22.9.0' } # the oldest version from the README
+          - { os: windows-2025, node: '24' }
+          - { os: macos-15, node: '24' }
+    name: Tests, ${{ matrix.os }}, Node.js ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - working-directory: app
+        run: node --test "tests/*.test.mjs"
+
+  site:
+    name: Site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: node tools/build.mjs site
+      - name: Link Sweep checks its own site
+        uses: ./
+        with:
+          folder: build/site
+          site: https://d9911.github.io/link-sweep/
+          strict: 'true'
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/site
+
+  pages:
+    name: GitHub Pages
+    needs: [test, site]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

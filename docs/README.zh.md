@@ -8,13 +8,13 @@
 
 <img alt="Node.js 22.9+" src="https://img.shields.io/badge/Node.js%2022.9%2B-3C7A2E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white"> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black"> <img alt="HTML" src="https://img.shields.io/badge/HTML-C43D1B?style=for-the-badge&amp;logo=html5&amp;logoColor=white"> <img alt="CSS" src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&amp;logo=css&amp;logoColor=white"> <img alt="SVG" src="https://img.shields.io/badge/SVG-B36B00?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNCA0aDZ2Nkg0ek0xNCAxNGg2djZoLTZ6TTEwIDdoN3Y3Ii8%2BPC9zdmc%2B&amp;logoColor=white"> <img alt="CSV" src="https://img.shields.io/badge/CSV-0B6B3F?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNCAyMFYxME0xMCAyMFY0TTE2IDIwdi04TTIxIDIwSDMiLz48L3N2Zz4%3D&amp;logoColor=white"> <img alt="IndexedDB" src="https://img.shields.io/badge/IndexedDB-4C6B8A?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNCA0aDEzbDMgM3YxM0g0ek04IDR2Nmg4VjRNOCAyMHYtNmg4djYiLz48L3N2Zz4%3D&amp;logoColor=white"> <img alt="PWA" src="https://img.shields.io/badge/PWA-5A0FC8?style=for-the-badge&amp;logo=pwa&amp;logoColor=white">
 
-<img alt="No dependencies" src="https://img.shields.io/badge/No%20dependencies-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgM2w4IDR2MTBsLTggNC04LTRWN3pNNCA3bDggNCA4LTRNMTIgMTF2MTAiLz48L3N2Zz4%3D&amp;logoColor=white"> <img alt="No upload" src="https://img.shields.io/badge/No%20upload-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNSAxMWgxNHYxMEg1ek04IDExVjdjMC01IDgtNSA4IDB2NCIvPjwvc3ZnPg%3D%3D&amp;logoColor=white"> <img alt="Works offline" src="https://img.shields.io/badge/Works%20offline-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYy01IDUtNSAxMyAwIDE4TTEyIDNjNSA1IDUgMTMgMCAxOE0xMiAzYTkgOSAwIDEgMCAwIDE4IDkgOSAwIDEgMCAwLTE4Ii8%2BPC9zdmc%2B&amp;logoColor=white"> <img alt="EN RU ES interface" src="https://img.shields.io/badge/EN%20RU%20ES%20interface-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYy01IDUtNSAxMyAwIDE4TTEyIDNjNSA1IDUgMTMgMCAxOE0xMiAzYTkgOSAwIDEgMCAwIDE4IDkgOSAwIDEgMCAwLTE4Ii8%2BPC9zdmc%2B&amp;logoColor=white">
+<img alt="No dependencies" src="https://img.shields.io/badge/No%20dependencies-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgM2w4IDR2MTBsLTggNC04LTRWN3pNNCA3bDggNCA4LTRNMTIgMTF2MTAiLz48L3N2Zz4%3D&amp;logoColor=white"> <img alt="No upload" src="https://img.shields.io/badge/No%20upload-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNSAxMWgxNHYxMEg1ek04IDExVjdjMC01IDgtNSA4IDB2NCIvPjwvc3ZnPg%3D%3D&amp;logoColor=white"> <img alt="Works offline" src="https://img.shields.io/badge/Works%20offline-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYy01IDUtNSAxMyAwIDE4TTEyIDNjNSA1IDUgMTMgMCAxOE0xMiAzYTkgOSAwIDEgMCAwIDE4IDkgOSAwIDEgMCAwLTE4Ii8%2BPC9zdmc%2B&amp;logoColor=white"> <img alt="7 languages" src="https://img.shields.io/badge/7%20languages-006a8e?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYy01IDUtNSAxMyAwIDE4TTEyIDNjNSA1IDUgMTMgMCAxOE0xMiAzYTkgOSAwIDEgMCAwIDE4IDkgOSAwIDEgMCAwLTE4Ii8%2BPC9zdmc%2B&amp;logoColor=white">
 
 找出在你电脑上正常、到 GitHub Pages 上却失效的链接，并说明原因。
 
 <a href="#quick"><img alt="Windows 10/11" src="https://img.shields.io/badge/Windows%2010%2F11-0078D4?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMiAyaDkuNXY5LjVIMnpNMTIuNSAySDIydjkuNWgtOS41MDB6TTIgMTIuNTAwaDkuNTAwVjIySDJ6TTEyLjUwMCAxMi41MDBIMjJWMjJoLTkuNTAweiIvPjwvc3ZnPg%3D%3D&amp;logoColor=white"></a> <a href="#quick"><img alt="macOS" src="https://img.shields.io/badge/macOS-000000?style=for-the-badge&amp;logo=apple&amp;logoColor=white"></a> <a href="#quick"><img alt="Linux" src="https://img.shields.io/badge/Linux-E95420?style=for-the-badge&amp;logo=linux&amp;logoColor=white"></a>
 
-<a href="#quick"><b>快速开始</b></a> · <a href="https://d9911.org/">作者网站</a>
+<a href="https://d9911.github.io/link-sweep/"><b>在浏览器中打开</b></a> · <a href="#download"><b>下载</b></a> · <a href="#quick"><b>快速开始</b></a> · <a href="https://d9911.org/">作者网站</a>
 
 <img src="../docs/demo.gif" width="900" alt="输入并处理示例数据，结果可供下载">
 
@@ -39,22 +39,35 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="../docs/images/day.png" alt="日间主题"><br><b>日间主题</b></td>
-<td width="50%" valign="top"><img src="../docs/images/night.png" alt="夜间主题（俄语）"><br><b>夜间主题（俄语）</b></td>
+<td width="50%" align="center"><img src="images/day.png" alt="日间主题"><br><b>日间主题</b></td>
+<td width="50%" align="center"><img src="images/night.png" alt="夜间主题"><br><b>夜间主题</b></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="../docs/images/phone.png" alt="手机" width="260"><br><b>手机</b></td>
-<td width="50%" valign="top"><img src="../app/src/assets/icon.svg" width="180" alt=""><br><b>Link Sweep</b></td>
+<td colspan="2" align="center"><img src="images/phone.png" alt="手机"><br><b>手机</b></td>
 </tr>
 </table>
 
-界面提供英语、俄语和西班牙语。
+界面提供英语、西班牙语、俄语、中文、日语、韩语和葡萄牙语。默认使用浏览器的语言，也可以手动更改。
+
+<a id="download"></a>
+
+## 📥 下载
+
+<a href="https://d9911.github.io/link-sweep/"><b>在浏览器中打开</b></a>，无需安装。也可以下载<a href="https://github.com/d9911/link-sweep/releases/latest">最新版本</a>，其中已包含 Node.js。
+
+| 系统 | 文件 |
+|---|---|
+| Windows 10, 11 | <code>-setup.exe</code> 用于安装，<code>-portable.zip</code> 无需安装 |
+| macOS 13.5+ | <code>.dmg</code>：<code>arm64</code> 适用于 Apple 芯片，<code>x86_64</code> 适用于 Intel |
+| Linux | <code>.deb</code>、<code>.rpm</code>、<code>.pkg.tar.zst</code>，或适用于任何系统的 <code>.AppImage</code> |
+
+文件没有付费签名。Windows：点击**更多信息**，再点击**仍要运行**。macOS：系统设置 → 隐私与安全性 → **仍要打开**。
 
 <a id="quick"></a>
 
 ## 🚀 快速开始
 
-需要 <a href="https://nodejs.org">Node.js</a> 22.9 或更高版本，无需安装其他内容。
+**从源代码运行.** 需要 <a href="https://nodejs.org">Node.js</a> 22.9 或更高版本，无需安装其他内容。
 
 | 系统 | 快速开始 | 测试 |
 |---|---|---|
@@ -105,6 +118,7 @@ app/cli.mjs     终端检查
 app/server.mjs  本地服务器
 app/src/        页面：样式、脚本
 app/tests/      测试
+tools/          构建发布文件和网站
 docs/           翻译、图片
 ```
 

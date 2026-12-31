@@ -5,67 +5,91 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Link Sweep</title>
   <meta name="description" content="Find the links that work on your computer and break on GitHub Pages, and see the reason.">
-  <meta name="theme-color" content="#006a8e">
+  <meta name="theme-color" content="#00536f">
   <link rel="icon" href="app/src/assets/icon.svg">
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: #006a8e; color: #fff; font: 17px/1.55 system-ui, "Segoe UI", sans-serif; }
-    main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; align-items: center; width: min(1280px, 100% - 2.5rem); min-height: 100vh; margin: auto; padding-block: 2rem; }
-    .mark { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 0 0 3px rgb(255 255 255 / 0.75); }
-    h1 { margin: 1rem 0 0.6rem; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; }
-    h2 { margin: 1.8rem 0 0.7rem; font-size: 1.15rem; }
-    p { margin: 0 0 0.9rem; max-width: 52ch; }
-    ul { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-    li { display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; gap: 0.7rem; align-items: center; padding: 0.35rem 0.35rem 0.35rem 0.9rem; background: rgb(0 0 0 / 0.28); border-radius: 10px; }
-    li:first-child code { grid-column: 2 / -1; } li span { grid-column: 2 / -1; padding-bottom: 0.35rem; }
-    code { font: 0.93rem ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
-    button, select, .open { min-height: 44px; padding: 0.4rem 1rem; font: inherit; font-weight: 600; color: #14171c; background: #fff; border: 0; border-radius: 8px; cursor: pointer; }
-    .open { display: inline-flex; align-items: center; padding-inline: 1.5rem; text-decoration: none; }
-    a { color: inherit; }
-    :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    [hidden] { display: none !important; }
-    figure { margin: 0; overflow: hidden; background: #fff; border: 4px solid #fff; border-radius: 16px; }
-    figure::before { content: ""; display: block; height: 26px; background: radial-gradient(circle, #006a8e 5px, transparent 6px) 0 0 / 22px 26px repeat-x; width: 66px; }
-    figure img { display: block; width: 100%; border-radius: 0 0 12px 12px; }
-    @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; } li { grid-template-columns: minmax(0, 1fr) auto; } li b, li:first-child code, li span { grid-column: 1 / -1; } }
-  </style>
+  <link rel="canonical" href="https://d9911.github.io/link-sweep/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://d9911.github.io/link-sweep/">
+  <meta property="og:title" content="Link Sweep">
+  <meta property="og:description" content="Find the links that work on your computer and break on GitHub Pages, and see the reason.">
+  <meta property="og:image" content="https://d9911.github.io/link-sweep/docs/images/social.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="docs/preview/style.css">
 </head>
 <body>
-  <main>
-    <div>
-      <img class="mark" src="app/src/assets/icon.svg" alt="">
-      <h1>Link Sweep</h1>
-      <p data-t="tag">Find the links that work on your computer and break on GitHub Pages, and see the reason.</p>
-      <a class="open" href="./app/index.html" data-open hidden data-t="app">Open the application</a>
-      <div data-start>
-        <p><b data-t="note">This is a preview. The application works after you start it.</b></p>
-        <h2 data-t="run">Start it with one command</h2>
-        <ul><li><b>Windows</b><code>commands/windows/Start.cmd</code><span data-t="dbl">Double-click the file</span></li><li><b>macOS</b><code>sh commands/macos/start.command</code><button type="button" data-copy="sh commands/macos/start.command" data-t="copy">Copy</button></li><li><b>Linux</b><code>sh commands/linux/start.sh</code><button type="button" data-copy="sh commands/linux/start.sh" data-t="copy">Copy</button></li></ul>
-        <h2><span data-t="open">Then open</span> <a href="http://127.0.0.1:8825/">http://127.0.0.1:8825</a></h2>
+  <div class="water">
+    <header class="bar">
+      <span class="brand"><img src="app/src/assets/icon.svg" width="40" height="40" alt="">Link Sweep</span>
+      <a href="https://github.com/d9911/link-sweep/releases/latest" data-t="download">Download</a>
+      <a href="https://github.com/d9911/link-sweep#readme" id="readme">README</a>
+      <select id="language" aria-label="Language">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="ru">Русский</option>
+        <option value="zh">简体中文</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="pt">Português</option>
+      </select>
+    </header>
+    <main>
+      <div class="lead">
+        <h1 data-t="title">Works on your computer.&#10;404 on GitHub Pages.</h1>
+        <div class="lead-side">
+          <p data-t="tag">Find the links that work on your computer and break on GitHub Pages, and see the reason.</p>
+          <a class="button" href="./app/index.html" data-open hidden data-t="app">Open the application</a>
+          <a class="button" href="#start" data-start data-t="run">Start it with one command</a>
+        </div>
       </div>
-      <p><select aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="ru">Русский</option><option value="zh">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="pt">Português</option></select> &nbsp; <a href="README.md">README</a></p>
+      <section class="stage" id="stage" aria-label="Demo" data-label="mistakes">
+        <canvas id="chain" aria-hidden="true"></canvas>
+        <div class="glass side">
+          <h2 data-t="local">Your computer</h2>
+          <code id="local-address"></code>
+          <strong class="answer good" data-t="opens">Opens</strong>
+        </div>
+        <div class="glass side" id="server">
+          <h2>GitHub Pages</h2>
+          <code id="server-address"></code>
+          <strong class="answer" id="answer" role="status"></strong>
+        </div>
+      </section>
+      <div class="glass desk">
+        <div class="tabs" id="tabs" role="group" aria-label="Typical mistakes" data-label="mistakes"></div>
+        <div class="case">
+          <code id="code"></code>
+          <p id="why"></p>
+          <button class="button" id="fix" type="button"></button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <section class="report">
+    <div class="report-text">
+      <h2 data-t="report">One report, grouped by the reason</h2>
+      <p data-t="reportText">Choose the folder of a finished site.</p>
     </div>
-    <figure><img src="docs/images/day.png" alt="Link Sweep"></figure>
-  </main>
-  <script>
-    const texts = {"en": {"note": "This is a preview. The application works after you start it.", "run": "Start it with one command", "open": "Then open", "copy": "Copy", "copied": "Copied", "app": "Open the application", "dbl": "Double-click the file", "tag": "Find the links that work on your computer and break on GitHub Pages, and see the reason.", "name": "English"}, "es": {"note": "Esto es una vista previa. La aplicación funciona después de iniciarla.", "run": "Iníciala con un comando", "open": "Después abre", "copy": "Copiar", "copied": "Copiado", "app": "Abrir la aplicación", "dbl": "Haz doble clic en el archivo", "tag": "Encuentra los enlaces que funcionan en tu ordenador y se rompen en GitHub Pages, con la causa.", "name": "Español"}, "ru": {"note": "Это предпросмотр. Приложение заработает, когда вы его запустите.", "run": "Запустите одной командой", "open": "Затем откройте", "copy": "Скопировать", "copied": "Скопировано", "app": "Открыть приложение", "dbl": "Дважды щёлкните по файлу", "tag": "Находит ссылки, которые работают на вашем компьютере, но ломаются на GitHub Pages, и называет причину.", "name": "Русский"}, "zh": {"note": "这是预览。启动后应用才能使用。", "run": "用一条命令启动", "open": "然后打开", "copy": "复制", "copied": "已复制", "app": "打开应用", "dbl": "双击文件", "tag": "找出在你电脑上正常、到 GitHub Pages 上却失效的链接，并说明原因。", "name": "简体中文"}, "ja": {"note": "これはプレビューです。起動するとアプリを使えます。", "run": "コマンド 1 つで起動", "open": "続けて開く", "copy": "コピー", "copied": "コピーしました", "app": "アプリを開く", "dbl": "ファイルをダブルクリック", "tag": "手元では動くのに GitHub Pages で切れるリンクを見つけ、理由を示します。", "name": "日本語"}, "ko": {"note": "미리 보기입니다. 실행해야 애플리케이션이 동작합니다.", "run": "명령 하나로 실행", "open": "그다음 열기", "copy": "복사", "copied": "복사됨", "app": "애플리케이션 열기", "dbl": "파일을 두 번 클릭", "tag": "내 컴퓨터에서는 열리지만 GitHub Pages에서 깨지는 링크를 찾고 이유를 알려 줍니다.", "name": "한국어"}, "pt": {"note": "Esta é uma prévia. O aplicativo funciona depois de iniciado.", "run": "Inicie com um comando", "open": "Depois abra", "copy": "Copiar", "copied": "Copiado", "app": "Abrir o aplicativo", "dbl": "Clique duas vezes no arquivo", "tag": "Encontre os links que funcionam no seu computador e quebram no GitHub Pages, com o motivo.", "name": "Português"}};
-    const hosted = true && location.protocol.startsWith('http'); // the page is on a web server: no local start is needed
-    const picker = document.querySelector('select');
-    function show(language) {
-      picker.value = language;
-      document.documentElement.lang = language;
-      for (const node of document.querySelectorAll('[data-t]')) node.textContent = texts[language][node.dataset.t];
-    }
-    document.querySelector('[data-open]').hidden = !hosted;
-    document.querySelector('[data-start]').hidden = hosted;
-    for (const button of document.querySelectorAll('[data-copy]')) button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(button.dataset.copy);
-        button.textContent = texts[picker.value].copied;
-      } catch { getSelection().selectAllChildren(button.previousElementSibling); }
-    });
-    picker.addEventListener('change', () => show(picker.value));
-    show((navigator.languages || []).map(tag => tag.slice(0, 2)).find(tag => texts[tag]) || 'en');
-  </script>
+    <picture>
+      <source srcset="docs/images/night.png" media="(prefers-color-scheme: dark)">
+      <img src="docs/images/day.png" width="1700" height="1405" loading="lazy" alt="Link Sweep" data-alt="shot">
+    </picture>
+  </section>
+  <section class="start" id="start" data-start>
+    <div class="start-text">
+      <h2 data-t="run">Start it with one command</h2>
+      <p data-t="note">This is a preview. The application works after you start it.</p>
+      <p><span data-t="open">Then open</span> <a href="http://127.0.0.1:8825/">http://127.0.0.1:8825</a></p>
+    </div>
+    <ul>
+      <li><b>Windows</b><code>commands/windows/Start.cmd</code><span data-t="dbl">Double-click the file</span></li>
+      <li><b>macOS</b><code>sh commands/macos/start.command</code><button type="button" data-copy="sh commands/macos/start.command" data-t="copy">Copy</button></li>
+      <li><b>Linux</b><code>sh commands/linux/start.sh</code><button type="button" data-copy="sh commands/linux/start.sh" data-t="copy">Copy</button></li>
+    </ul>
+  </section>
+  <script src="docs/preview/texts.js"></script>
+  <script src="docs/preview/chain.js"></script>
+  <script src="docs/preview/page.js"></script>
 </body>
 </html>

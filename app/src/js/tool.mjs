@@ -44,7 +44,7 @@ export const tool = {
   ],
   example: {hosting: 'pages', site: 'https://name.github.io/project/'},
   async run(values) {
-    assert(values.files?.length, tr('Выберите файлы экспорта'));
+    assert(values.files?.length, tr('Сначала выберите папку сайта'));
     const files = siteFiles(values.files);
     assert([...files.keys()].some(path => /\.html?$/i.test(path)), tr('HTML не найден'));
     let result;

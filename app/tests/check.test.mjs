@@ -114,9 +114,9 @@ test('GitHub Action: marks, summary, outputs and exit code', async () => {
   assert.ok(!line.includes('\n'));
 });
 
-test('every text has English and Spanish', async () => {
+test('every text has a translation into all six languages', async () => {
   const source = await readFile(new URL('../src/js/reasons.mjs', import.meta.url), 'utf8') + await readFile(new URL('../src/js/tool.mjs', import.meta.url), 'utf8');
-  for (const [, text] of source.matchAll(/tr\('([^']+)'\)/g)) assert.equal(messages[text]?.length, 2, text);
+  for (const [, text] of source.matchAll(/tr\('([^']+)'\)/g)) assert.equal(messages[text]?.length, 6, text);
   setLanguage('en');
   const result = await checkSite(site({'index.html': '<a href="Pages/a.html#q">x</a><a href="#z">x</a><a href="n.html">x</a>', 'pages/a.html': ''}));
   assert.doesNotMatch(format(result) + summary(result), /[а-яё]/i);

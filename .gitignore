@@ -15,3 +15,6 @@ Maintain.cmd
 
 # Local notes and old versions
 docs/archive/
+
+# Built files
+build/

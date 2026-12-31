@@ -8,6 +8,7 @@ import {parseArgs, styleText} from 'node:util';
 import {checkSite} from './src/js/check.mjs';
 import {reason, suggestion, kindTitle, kindAdvice} from './src/js/reasons.mjs';
 import {setLanguage} from './src/js/i18n.mjs';
+import {LANGUAGES} from './src/js/preferences.mjs';
 import {stringifyCSV} from './src/js/lib.mjs';
 
 export const HELP = `Link Sweep: finds links that work on your computer and break on the server.
@@ -21,7 +22,8 @@ export const HELP = `Link Sweep: finds links that work on your computer and brea
   --strict         exit with 1 on warnings too (links to a missing place in a page)
   --json <file>    save the full result as JSON
   --csv <file>     save the list of problems as CSV
-  --lang <code>    en, ru or es
+  --lang <code>    en, es, ja, ko, pt, ru or zh
+  --version        number of this version
   --help           this text
 
 Exit code: 0 no errors, 1 errors found, 2 the check could not run. Nothing is sent over the network.`;
@@ -79,12 +81,13 @@ export const exitCode = (result, strict) => result.errors || strict && result.wa
 
 async function main(args) {
   const {values, positionals} = parseArgs({args, allowPositionals: true, options: {
-    pages: {type: 'boolean'}, git: {type: 'boolean'}, strict: {type: 'boolean'}, help: {type: 'boolean', short: 'h'},
+    pages: {type: 'boolean'}, git: {type: 'boolean'}, strict: {type: 'boolean'}, help: {type: 'boolean', short: 'h'}, version: {type: 'boolean'},
     site: {type: 'string'}, ignore: {type: 'string', multiple: true}, json: {type: 'string'}, csv: {type: 'string'}, lang: {type: 'string', default: 'en'},
   }});
+  if (values.version) { console.log(JSON.parse(await readFile(new URL('./app.json', import.meta.url), 'utf8')).version); return 0; }
   if (values.help || !positionals.length) { console.log(HELP); return values.help ? 0 : 2; }
   if (positionals.length > 1) throw Error('One folder at a time: ' + positionals.join(', '));
-  if (!['en', 'ru', 'es'].includes(values.lang)) throw Error('--lang: en, ru or es');
+  if (!LANGUAGES.includes(values.lang)) throw Error('--lang: ' + LANGUAGES.join(', '));
   setLanguage(values.lang);
   const result = await checkFolder(positionals[0].replace(/"$/, ''), values); // cmd.exe leaves a quote after "C:\site\"
   if (values.json) await writeFile(values.json, JSON.stringify(result, null, 2) + '\n');
